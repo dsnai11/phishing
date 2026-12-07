@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Training Compliance – Admin / CISO Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f2a4a;--teal:#0e8f86;--teal-l:#e3f4f2;--red:#c8372d;--red-l:#fdecea;--green:#1f8a4c;--green-l:#e6f5ec;--amber:#b7791f;--amber-l:#fff6e0;
+  --ink:#1d2733;--muted:#5d6b7a;--line:#dde3ea;--bg:#f4f6f9;--track:#e8edf2}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14.5px}
+header{background:var(--navy);color:#fff}
+.in{max-width:1360px;margin:0 auto;padding:16px 22px}
+header .in{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:18px;margin:0}header small{opacity:.7;display:block;font-weight:400;font-size:12.5px}
+header nav{margin-left:auto;display:flex;gap:18px}header a{color:#7ee0d6;font-size:14px;text-decoration:none}
+.bar-top{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:18px 0 4px}
+.bar-top label{display:grid;gap:4px;font-size:12.5px;color:var(--muted);font-weight:600}
+input,select{font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:#fff}
+input:focus,select:focus{outline:none;border-color:var(--teal)}
+.btn{font:inherit;font-weight:600;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.pri{background:var(--teal);color:#fff}.sec{background:#fff;border:1.5px solid var(--line);color:var(--navy)}.sec:hover{border-color:var(--navy)}
+.muted{color:var(--muted)}.right{margin-left:auto}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:1.3fr repeat(4,1fr);margin:16px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.kpi .v{font-size:28px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1.1}
+.kpi .k{color:var(--muted);font-size:13px;font-weight:600;margin-bottom:6px}
+.kpi .s{font-size:13px;color:var(--muted);margin-top:6px}
+.kpi .s b{color:var(--ink)}
+.hero .v{font-size:44px}
+.meter{height:10px;background:var(--track);border-radius:99px;overflow:hidden;margin-top:10px}
+.meter i{display:block;height:100%;background:var(--teal);border-radius:99px}
+h2{font-size:16px;margin:0 0 12px;color:var(--navy)}
+.two{grid-template-columns:1fr 1.4fr;margin-bottom:16px}
+/* funnel: single series, one hue; value labels in text ink */
+.fun-row{display:grid;grid-template-columns:1fr 92px;gap:4px 10px;align-items:center;margin:10px 0}
+.fun-row .lab{grid-column:1/-1}
+.fun-row .lab{font-weight:600;font-size:13.5px}
+.fun-row .trk{height:22px;background:var(--track);border-radius:0 4px 4px 0;position:relative}
+.fun-row .trk i{display:block;height:100%;background:var(--teal);border-radius:0 4px 4px 0;min-width:2px}
+.fun-row .val{font-variant-numeric:tabular-nums;font-size:13.5px;text-align:right}
+.fun-row:hover .trk i{filter:brightness(1.12)}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:#fafbfc;position:sticky;top:0;cursor:pointer;user-select:none}
+th.num,td.num{text-align:right}
+tr:hover td{background:#fafcfd}
+.pbar{display:inline-block;width:90px;height:8px;border-radius:0 4px 4px 0;background:var(--track);vertical-align:middle;margin-left:8px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--teal)}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700}
+.st-good{background:var(--green-l);color:var(--green)}.st-warn{background:var(--amber-l);color:#7a5200}.st-crit{background:var(--red-l);color:var(--red)}.st-none{background:#eef1f5;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;color:var(--navy);cursor:pointer}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip b{font-variant-numeric:tabular-nums}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+#msg{margin:14px 0;font-weight:600}
+@media(max-width:1000px){.kpis{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+@media print{header nav,.bar-top,.chips .chip:not(.on),.noprint{display:none!important}body{background:#fff}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div><h1>Training Compliance Dashboard<small>Admin / CISO view · Laxmi India Finance</small></h1></div>
+  <nav><a href="/admin">Results &amp; proctoring</a><a href="/admin/audit">🛡 Integrity audit</a></nav>
+</div></header>
+<main class="in">
+  <div class="bar-top">
+    <label>Module<select id="mod" onchange="load()">
+      <option value="itsec_basic">IT &amp; Cyber Security Awareness (Basic)</option>
+      <option value="basic">Phishing Awareness (Basic)</option>
+      <option value="advanced">Phishing Awareness (Advanced)</option>
+    </select></label>
+    <span class="muted" id="gen" style="padding-bottom:9px"></span>
+    <button class="btn sec right" onclick="load()">↻ Refresh</button>
+    <button class="btn sec" onclick="window.print()">🖨 Print</button>
+    <button class="btn pri" onclick="csv()">⬇ Export employee status (CSV)</button>
+  </div>
+  <div id="msg"></div>
+  <div id="app"></div>
+</main>
+<script>
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmtD = (t) => (t ? new Date(t).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "");
+const fmtDT = (t) => (t ? new Date(t).toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "");
+let D = null, VIEW = { filter: "all", dept: "", q: "", sort: "status", dir: 1 };
+let FIRST = true;
+try { const m = new URLSearchParams(location.search).get("module"); if (m) { document.getElementById("mod").value = m; FIRST = false; } } catch (e) {}
+
+const TR = { completed: ["Completed", "st-good", "✔"], in_progress: ["In progress", "st-warn", "◐"], not_started: ["Not started", "st-crit", "○"], "n/a": ["—", "st-none", ""] };
+const AS = { passed: ["Passed", "st-good", "✔"], failed_retake: ["Failed", "st-warn", "↻"], failed_no_attempts: ["Failed – no attempts left", "st-crit", "✖"],
+  in_progress: ["In progress", "st-warn", "◐"], not_attempted: ["Not attempted", "st-none", "○"] };
+const pill = (m, k) => { const [t, c, i] = m[k] || ["—", "st-none", ""]; return `<span class="pill ${c}">${i} ${t}</span>`; };
+const stage = (e) => e.passed ? "Compliant" : e.training_status !== "completed" && e.training_status !== "n/a" ? "Training pending"
+  : !e.assessment_completed ? "Assessment pending" : e.assessment_status === "failed_no_attempts" ? "Needs approval" : "Retake pending";
+const STAGE_ORDER = { "Needs approval": 0, "Retake pending": 1, "Assessment pending": 2, "Training pending": 3, Compliant: 4 };
+
+async function load() {
+  const mod = FIRST ? "" : document.getElementById("mod").value;   // first load: the module this site serves
+  document.getElementById("msg").textContent = "Loading…";
+  try {
+    const r = await fetch("/api/admin/compliance?module=" + encodeURIComponent(mod), { credentials: "same-origin" });
+    D = await r.json(); if (!r.ok) throw new Error(D.error || "Error");
+    document.getElementById("msg").textContent = "";
+    FIRST = false; document.getElementById("mod").value = D.module; history.replaceState(null, "", "?module=" + D.module);
+    document.getElementById("gen").textContent = "Updated " + fmtDT(D.generatedAt);
+    render();
+  } catch (e) { document.getElementById("msg").innerHTML = `<span style="color:var(--red)">${esc(e.message)}</span>`; }
+}
+
+function filtered() {
+  const q = VIEW.q.toLowerCase();
+  return D.employees.filter((e) => {
+    if (VIEW.dept && (e.department || "(not given)") !== VIEW.dept) return false;
+    if (q && !`${e.emp_id} ${e.full_name} ${e.department} ${e.branch}`.toLowerCase().includes(q)) return false;
+    switch (VIEW.filter) {
+      case "pending": return !e.passed;
+      case "compliant": return e.passed;
+      case "training": return e.training_status !== "completed" && e.training_status !== "n/a";
+      case "assessment": return (e.training_status === "completed" || e.training_status === "n/a") && !e.assessment_completed;
+      case "failed": return e.assessment_completed && !e.passed;
+      default: return true;
+    }
+  }).sort((a, b) => {
+    const k = VIEW.sort, d = VIEW.dir;
+    if (k === "status") return d * (STAGE_ORDER[stage(a)] - STAGE_ORDER[stage(b)]) || String(a.full_name).localeCompare(b.full_name);
+    const va = a[k] ?? "", vb = b[k] ?? "";
+    return d * (typeof va === "number" && typeof vb === "number" ? va - vb : String(va).localeCompare(String(vb)));
+  });
+}
+function setSort(k) { VIEW.dir = VIEW.sort === k ? -VIEW.dir : 1; VIEW.sort = k; render(); }
+
+function render() {
+  const s = D.summary, T = s.total || 0, pct = (n) => (T ? Math.round((n / T) * 100) : 0);
+  const kpi = (k, v, sub, cls = "") => `<div class="card kpi ${cls}"><div class="k">${k}</div><div class="v">${v}</div>${sub ? `<div class="s">${sub}</div>` : ""}</div>`;
+  const tr = D.requiresTraining;
+  const funnel = [
+    ["Employees logged in / assigned", T],
+    ...(tr ? [["Training completed", s.training_completed]] : []),
+    ["Assessment completed", s.assessment_completed],
+    ["Passed (compliant)", s.passed],
+  ];
+  const f = VIEW.filter, cnt = {
+    all: T, pending: T - s.passed, training: s.training_pending, compliant: s.passed, failed: s.failed,
+    assessment: D.employees.filter((e) => (e.training_status === "completed" || e.training_status === "n/a") && !e.assessment_completed).length };
+  const chip = (k, label) => `<button class="chip ${f === k ? "on" : ""}" onclick="VIEW.filter='${k}';render()">${label} <b>${cnt[k]}</b></button>`;
+  const rows = filtered();
+  const th = (k, label, num) => `<th class="${num ? "num" : ""}" onclick="setSort('${k}')">${label}${VIEW.sort === k ? (VIEW.dir > 0 ? " ▲" : " ▼") : ""}</th>`;
+  document.getElementById("app").innerHTML = `
+  <div class="grid kpis">
+    <div class="card kpi hero"><div class="k">Overall training compliance</div><div class="v">${s.compliance_pct}%</div>
+      <div class="meter" title="${s.passed} of ${T} employees passed"><i style="width:${Math.min(100, s.compliance_pct)}%"></i></div>
+      <div class="s"><b>${s.passed}</b> of <b>${T}</b> employees passed (pass mark ${D.passMark}%)</div></div>
+    ${kpi("Total employees", T, "logged in to the training or took the assessment")}
+    ${tr ? kpi("Training", `${s.training_completed}<span class="muted" style="font-size:16px"> done</span>`, `<b>${s.training_pending}</b> pending · ${pct(s.training_completed)}% completed`) : kpi("Training", "—", "not tracked for this module")}
+    ${kpi("Assessment", `${s.assessment_completed}<span class="muted" style="font-size:16px"> taken</span>`, `<b>${s.assessment_pending}</b> pending · ${pct(s.assessment_completed)}% completed`)}
+    ${kpi("Pass / Fail", `${s.passed} <span class="muted" style="font-size:16px">/</span> ${s.failed}`, `avg best score <b>${s.avg_best_score ?? "—"}${s.avg_best_score != null ? "%" : ""}</b>${s.failed_no_attempts ? ` · <b style="color:var(--red)">${s.failed_no_attempts}</b> out of attempts` : ""}${s.pending_requests ? ` · <a href="/admin">${s.pending_requests} re-attempt request(s)</a>` : ""}`)}
+  </div>
+  <div class="grid two">
+    <div class="card"><h2>Completion funnel</h2>
+      ${funnel.map(([l, v]) => `<div class="fun-row" title="${esc(l)}: ${v} of ${T} (${pct(v)}%)"><span class="lab">${l}</span><span class="trk"><i style="width:${T ? (v / T) * 100 : 0}%"></i></span><span class="val"><b>${v}</b> · ${pct(v)}%</span></div>`).join("")}
+      <p class="note">Employees appear here once they log in to the training (or start an assessment). Attempts allowed: ${D.maxAttempts}, then admin approval.</p>
+    </div>
+    <div class="card"><h2>Department-wise completion</h2><div class="tbl"><table>
+      <tr><th>Department</th><th class="num">Employees</th>${tr ? `<th class="num">Training done</th><th class="num">Training pending</th>` : ""}<th class="num">Assessed</th><th class="num">Passed</th><th class="num">Failed</th><th class="num">Avg best</th><th>Compliance</th></tr>
+      ${D.departments.map((d) => `<tr style="cursor:pointer" onclick="VIEW.dept='${esc(d.department).replace(/'/g, "\\'")}';VIEW.filter='all';render();document.getElementById('emp').scrollIntoView({behavior:'smooth'})" title="Show ${esc(d.department)} employees">
+        <td><b>${esc(d.department)}</b></td><td class="num">${d.employees}</td>${tr ? `<td class="num">${d.training_completed}</td><td class="num">${d.training_pending}</td>` : ""}
+        <td class="num">${d.assessed}</td><td class="num">${d.passed}</td><td class="num">${d.failed}</td><td class="num">${d.avg_best_score ?? "—"}${d.avg_best_score != null ? "%" : ""}</td>
+        <td><b>${d.compliance_pct}%</b><span class="pbar" title="${d.passed} of ${d.employees} passed"><i style="width:${d.compliance_pct}%"></i></span></td></tr>`).join("") || `<tr><td colspan="9" class="muted">No employees yet.</td></tr>`}
+    </table></div></div>
+  </div>
+  <div class="card" id="emp"><h2>Employee-wise status ${VIEW.dept ? `· ${esc(VIEW.dept)} <button class="btn sec" style="padding:3px 9px;font-size:12px" onclick="VIEW.dept='';render()">✕ all departments</button>` : ""}</h2>
+    <div class="chips">${chip("all", "All")}${chip("pending", "Pending employees")}${tr ? chip("training", "Training pending") : ""}${chip("assessment", "Assessment pending")}${chip("failed", "Failed")}${chip("compliant", "Compliant")}
+      <input class="right" style="min-width:240px" placeholder="Search ID, name, department, branch" value="${esc(VIEW.q)}" oninput="VIEW.q=this.value;renderTable()" id="q"></div>
+    <div class="tbl" id="tblwrap">${table(rows, th, tr)}</div>
+    <p class="note">Click a column to sort. "Attempts" counts every started assessment. The result is based on the best attempt; the CSV export also has the last score and all dates.</p>
+  </div>`;
+}
+function table(rows, th, tr) {
+  return `<table><tr>${th("emp_id", "Emp ID")}${th("full_name", "Name")}${th("department", "Department")}${th("branch", "Branch")}
+    ${tr ? th("training_completed_at", "Training") : ""}${th("last_assessed_at", "Last assessment")}${th("attempts_used", "Attempts", 1)}${th("best_score", "Best score", 1)}
+    <th>Assessment</th>${th("status", "Status")}</tr>
+    ${rows.map((e) => `<tr>
+      <td><b>${esc(e.emp_id)}</b></td><td>${esc(e.full_name || "")}</td><td>${esc(e.department || "")}</td><td>${esc(e.branch || "")}</td>
+      ${tr ? `<td>${pill(TR, e.training_status)} <span class="muted">${e.training_completed_at ? fmtD(e.training_completed_at) : `${e.lessons_done}/${e.lessons_total} lessons`}</span></td>` : ""}
+      <td>${fmtD(e.last_assessed_at) || '<span class="muted">—</span>'}</td>
+      <td class="num">${e.attempts_used} / ${e.attempts_allowed}</td>
+      <td class="num">${e.best_score != null ? `<b>${e.best_score}%</b>` : "—"}</td>
+      <td>${pill(AS, e.assessment_status)}</td>
+      <td>${e.passed ? '<span class="pill st-good">✔ Compliant</span>' : `<span class="pill ${stage(e) === "Needs approval" ? "st-crit" : "st-warn"}">⏳ ${stage(e)}</span>`}${e.pending_requests ? ' <span class="pill st-warn" title="Re-attempt request waiting in the admin dashboard">request</span>' : ""}</td>
+    </tr>`).join("") || `<tr><td colspan="11" class="muted">No employees match.</td></tr>`}</table>`;
+}
+function renderTable() {
+  const th = (k, label, num) => `<th class="${num ? "num" : ""}" onclick="setSort('${k}')">${label}${VIEW.sort === k ? (VIEW.dir > 0 ? " ▲" : " ▼") : ""}</th>`;
+  document.getElementById("tblwrap").innerHTML = table(filtered(), th, D.requiresTraining);
+}
+function csv() {
+  if (!D) return;
+  const cols = [["Employee ID", "emp_id"], ["Name", "full_name"], ["Department", "department"], ["Branch", "branch"], ["First login", (e) => fmtDT(e.first_login_at)],
+    ["Lessons completed", (e) => `${e.lessons_done}/${e.lessons_total}`], ["Training status", "training_status"], ["Training completion date", (e) => fmtDT(e.training_completed_at)],
+    ["First assessment date", (e) => fmtDT(e.first_assessed_at)], ["Last assessment date", (e) => fmtDT(e.last_assessed_at)], ["Attempts used", "attempts_used"], ["Attempts allowed", "attempts_allowed"],
+    ["Best score %", "best_score"], ["Last score %", "last_score"], ["Pass/Fail", (e) => (e.passed ? "Pass" : e.assessment_completed ? "Fail" : "")], ["Passed on", (e) => fmtDT(e.passed_at)],
+    ["Assessment status", "assessment_status"], ["Assessment completion", (e) => (e.assessment_completed ? "Completed" : "Pending")], ["Overall status", (e) => stage(e)]];
+  const val = (e, c) => (typeof c === "function" ? c(e) : e[c]);
+  const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const lines = [cols.map((c) => q(c[0])).join(","), ...filtered().map((e) => cols.map((c) => q(val(e, c[1]))).join(","))];
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv" }));
+  a.download = `training-compliance-${D.module}-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+}
+load();
+</script>
+</body>
+</html>
